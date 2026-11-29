@@ -2,16 +2,28 @@
 
 namespace App\Models;
 
+use Illuminate\Database\Eloquent\Collection;
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\Relations\HasMany;
+use Illuminate\Support\Carbon;
 
-class AreaMunicipal extends Model
+/**
+ * @property int $id
+ * @property string $nombre
+ * @property string|null $descripcion
+ * @property Carbon $created_at
+ * @property Carbon $updated_at
+ * @property-read Collection<int, Ticket> $tickets
+ */
+final class AreaMunicipal extends Model
 {
-    protected $table = 'area_municipals';
+    protected $fillable = [
+        'nombre',
+        'descripcion',
+    ];
 
-    protected $fillable = ['nombre', 'descripcion'];
-
-    public function tickets()
+    public function tickets(): HasMany
     {
-        return $this->hasMany(Ticket::class, 'area_id');
+        return $this->hasMany(Ticket::class);
     }
 }

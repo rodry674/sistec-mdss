@@ -10,8 +10,9 @@ return new class extends Migration
     {
         Schema::create('categorias', function (Blueprint $table) {
             $table->id();
-            $table->string('nombre', 100);
-            $table->text('descripcion')->nullable();
+            $table->string('nombre')->unique();
+            $table->integer('sla_horas_defecto')->default(2);
+            $table->string('prioridad_defecto')->default('ALTA');
             $table->timestamps();
         });
     }

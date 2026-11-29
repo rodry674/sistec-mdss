@@ -10,7 +10,7 @@ return new class extends Migration
     {
         Schema::create('area_municipals', function (Blueprint $table) {
             $table->id();
-            $table->string('nombre', 100);
+            $table->string('nombre')->unique();
             $table->text('descripcion')->nullable();
             $table->timestamps();
         });
