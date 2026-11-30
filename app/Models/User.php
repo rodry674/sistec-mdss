@@ -35,4 +35,9 @@ class User extends Authenticatable
     {
         return $this->hasMany(Ticket::class, 'registrado_por_user_id');
     }
+
+    public function esJefe(): bool
+    {
+        return $this->rol === 'jefe';
+    }
 }
