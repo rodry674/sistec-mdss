@@ -20,7 +20,7 @@ class RelacionesModelosTest extends TestCase
         $relacion = $ticket->areaMunicipal();
 
         $this->assertInstanceOf(BelongsTo::class, $relacion);
-        $this->assertSame('area_id', $relacion->getForeignKeyName());
+        $this->assertSame('area_municipal_id', $relacion->getForeignKeyName());
     }
 
     public function test_ticket_pertenece_a_una_categoria(): void
@@ -50,7 +50,7 @@ class RelacionesModelosTest extends TestCase
         $relacion = $area->tickets();
 
         $this->assertInstanceOf(HasMany::class, $relacion);
-        $this->assertSame('area_id', $relacion->getForeignKeyName());
+        $this->assertSame('area_municipal_id', $relacion->getForeignKeyName());
     }
 
     public function test_categoria_tiene_muchos_tickets(): void
